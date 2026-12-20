@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+# The chat template ends with two newlines before the scoring position.
+examples/*/prompt.txt whitespace=-blank-at-eof

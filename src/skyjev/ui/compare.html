@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SkyJev · 同一步，不同决策模型</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="row wrap">
+<h1><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#162c39"/><path d="m5 11 12 14L29 9l-12 9Z" fill="#72ebe0"/><path d="m5 6 12 7 8-7-8 4Z" fill="white"/></svg>SkyJev <small>跨模型回放</small></h1>
+<span class="mono" id="case"></span>
+</div></header>
+<main class="wrap">
+<section class="intro">
+  <strong class="pass">已核对每步观察、候选与终态</strong>
+  <h2 id="goal"></h2>
+  <p>同一合成任务，单例时延不能用于模型排名。选择步骤查看当时的界面和候选分布，点模型名切换动作标记。</p>
+</section>
+<div id="summary"></div>
+<article>
+<div class="row tools">
+<button id="prev" aria-label="上一步">←</button><div id="steps" aria-label="决策步骤"></div>
+<button id="next" aria-label="下一步">→</button><span id="stepnum" class="mono"></span>
+</div>
+<div class="pair">
+  <section>
+    <div id="tabs" class="tabs"><button data-tab="image">截图</button><button data-tab="text">查看文本</button><button data-tab="tree">结构</button><button data-tab="after">执行后</button></div>
+    <div id="stage"><img id="screen" alt="该步浏览器画面"><div id="mark" hidden></div><pre id="extract" hidden></pre></div>
+    <div class="sub" id="legend"></div>
+  </section>
+  <section>
+    <div class="row title"><h3>每个候选的条件概率</h3><span class="mono">选中项以绿色标出</span></div>
+    <div id="matrix"></div>
+    <p class="sub">表尾为当步决策耗时。接口耗时包含网络往返，模型间的概率未经统一校准。</p>
+    <div id="action" aria-live="polite"></div>
+  </section>
+</div>
+<details><summary>本步问题与历史</summary><pre id="prompt"></pre></details>
+<details><summary>输入与测量范围</summary>
+<p>同一输入指进入适配器前的目标、历史、截图、结构和候选相同。各后端的提示格式、图像处理、推理及计费口径可能不同。“结构化文本”表示服务没有收到截图，左侧画面仅便于复核。时延包含首次请求。已知单例仅检查联调，不能用于模型排名。</p><pre id="records"></pre>
+</details>
+</article>
+<footer>SkyJev · SJ-Browser-1　数据与图片已内嵌。翻页不发请求，不操作真实应用。可用键盘左右键切换步骤。</footer>
+</main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</body></html>

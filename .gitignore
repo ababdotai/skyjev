@@ -1,0 +1,53 @@
+# Python environments, caches and build artifacts
+.venv*/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+build/
+dist/
+.DS_Store
+.idea/
+.vscode/
+
+# Credentials, local settings and weights
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.safetensors
+*.pt
+*.pth
+*.gguf
+models/
+
+# Generated traces, evaluations and local work files
+runs/
+temp/
+reports/
+*.log
+/STATUS.md
+
+# Original project notes, internal protocols and archive-only scripts
+/docs/internal/
+/docs/design.md
+/docs/exploration.md
+/docs/interfaces.md
+/docs/interfaces.sha256
+/docs/kev-compat.md
+/docs/persistent.md
+/docs/phase1.sha256
+/docs/protocol.md
+/docs/reproduction.md
+/docs/vision_check.md
+/examples/four-backends.html
+/tests/test_evidence.py
+/tools/integration_report.py
+/tools/phase1_report.py
+/tools/vision_check.py

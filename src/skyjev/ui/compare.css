@@ -1,0 +1,22 @@
+.wrap{max-width:1420px}.intro{padding:25px 0 18px}.intro h2{margin:5px 0}.intro p{color:var(--muted)}
+#summary{border-radius:13px;background:#162f3d;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;padding:6px;margin-bottom:16px}
+#summary button{color:white;background:none;border:2px solid transparent;text-align:left;padding:12px 15px;overflow-wrap:anywhere}
+#summary button:hover,#summary [aria-pressed=true]{background:#234658}
+#summary button[aria-pressed=true]{border-color:#78e2ce}
+#summary b,#summary span{display:block}
+#summary b{font-size:16px}
+#summary span{margin:4px 0 0;font-size:12px;color:#d2dfe5}
+#summary button strong{display:inline-block;font-size:20px;margin:2px 0 0;font-variant-numeric:tabular-nums}
+#summary i{color:#87efd7;margin-left:14px;font-size:13px;font-style:normal}
+#summary i.failed{color:#ffc397}.tools{margin-top:0}
+.pair{grid-template-columns:minmax(0,1fr) minmax(485px,1.05fr);gap:clamp(16px,2vw,35px);padding-bottom:18px}
+#matrix{overflow:auto;padding:0 0 9px}
+table{border-spacing:3px;width:100%;font-size:13px;font-variant-numeric:tabular-nums;table-layout:fixed}
+td,th{padding:8px 4px;text-align:center;border-radius:6px;overflow-wrap:anywhere}
+th:first-child,td:first-child{text-align:left;width:37%}
+td:not(:first-child){background:#f1f4f5;color:var(--muted)}
+td.picked:not(:first-child){background:#d7f2ea;color:#085f57;font-weight:650}
+td.outline{outline:1px solid #089080}tr:last-child td{font-size:12px;background:white}
+#action{padding:12px 14px;background:#f2f6f7;border-radius:10px;font-size:14px;margin:12px 0 0;overflow-wrap:anywhere}
+@media(max-width:1070px){.pair{grid-template-columns:minmax(0,1fr)}#summary{grid-template-columns:repeat(2,minmax(0,1fr))}#stage{max-width:640px}}
+@media(max-width:565px){#summary button{padding:8px}#summary b{font-size:13px}#summary i{display:block;margin:1px 0 0;font-size:12px}#summary button strong{font-size:16px}table{font-size:11px;border-spacing:2px}td,th{padding:6px 1px}td:first-child,th:first-child{width:32%}tr:last-child td{font-size:11px}.tabs{flex-wrap:wrap}.tabs button{padding:5px 6px}}

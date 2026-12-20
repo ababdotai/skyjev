@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SkyJev · 决策回放</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="row wrap">
+  <h1><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#162c39"/><path d="m5 11 12 14L29 9l-12 9Z" fill="#72ebe0"/><path d="m5 6 12 7 8-7-8 4Z" fill="white"/></svg>SkyJev <small>决策回放</small></h1>
+  <span id="source" class="mono"></span>
+</div></header>
+<main class="wrap">
+  <div class="filter"><label>划分 <select id="split"><option value="">全部</option><option value="dev">开发集</option><option value="holdout">留出集</option></select></label>
+    <label>应用 <select id="app"><option value="">全部</option><option value="files">文件</option><option value="mail">邮件</option><option value="tickets">工单</option></select></label>
+    <label>结果 <select id="result"><option value="">全部</option><option value="pass">正确完成</option><option value="fail">未通过</option><option value="false">误报完成</option></select></label>
+    <button id="clear">重置</button>
+    <span class="mono" id="hits" aria-live="polite"></span>
+  </div>
+  <section id="stats" aria-label="当前筛选范围指标"></section>
+  <div class="body">
+    <aside>
+      <label class="query">查找任务<input id="find" placeholder="编号或英文目标" type="search"></label>
+      <nav id="cases" aria-label="任务列表"></nav>
+    </aside>
+    <div id="empty" hidden>没有符合条件的记录。请调整筛选。</div>
+    <article id="detail">
+      <div class="row"><div id="meta" class="mono"></div><strong id="verdict"></strong></div>
+      <h2 id="goal"></h2>
+      <div class="row tools">
+        <button id="prev" aria-label="上一步">←</button>
+        <div id="steps" aria-label="决策步骤"></div>
+        <button id="next" aria-label="下一步">→</button>
+        <span id="stepnum" class="mono"></span>
+      </div>
+      <div class="pair">
+        <section>
+          <div id="tabs" class="tabs">
+            <button data-tab="image">截图</button><button data-tab="text">查看文本</button>
+            <button data-tab="tree">结构</button><button data-tab="after">执行后</button>
+          </div>
+          <div id="stage"><img id="screen" alt="浏览器操作界面"><div id="mark" hidden></div><pre id="extract" hidden></pre></div>
+          <div class="sub" id="legend"></div>
+        </section>
+        <section>
+          <div class="row title"><h3>候选动作</h3><span id="latency" class="mono"></span></div>
+          <div id="distribution"></div>
+          <div id="choiceNote" class="sub"></div>
+        </section>
+      </div>
+      <div id="timings" class="mono"></div>
+      <details><summary>决策问题与最近步骤</summary><pre id="prompt"></pre></details>
+      <details id="judge"><summary>环境判分与差异</summary><p id="explain"></p><pre id="delta"></pre></details>
+    </article>
+  </div>
+  <footer id="provenance"></footer>
+</main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</body></html>
